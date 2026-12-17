@@ -1,0 +1,47 @@
+# Local development infrastructure for AI Career Agent
+# Provides PostgreSQL 16 with pgvector, Redis 7, and MinIO (S3-compatible object storage).
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: career_agent_postgres
+    environment:
+      POSTGRES_USER: career_agent
+      POSTGRES_PASSWORD: career_agent_dev_password
+      POSTGRES_DB: career_agent
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U career_agent -d career_agent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: career_agent_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  s3:
+    image: chrislusf/seaweedfs:latest
+    container_name: career_agent_s3
+    command: "server -s3 -s3.port=9000 -dir=/data"
+    ports:
+      - "9000:9000"
+    volumes:
+      - minio_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:

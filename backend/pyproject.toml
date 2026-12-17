@@ -1,0 +1,18 @@
+[project]
+name = "ai-career-agent-backend"
+version = "0.1.0"
+description = "Production Hybrid Intelligence & Multi-Agent AI Career Agent Backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
