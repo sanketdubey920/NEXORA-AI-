@@ -140,14 +140,26 @@ export function Sidebar({
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-200 dark:hover:bg-slate-800"
-          title="Toggle theme"
-        >
-          {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-        </button>
+        <div className="flex flex-col items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-200 dark:hover:bg-slate-800"
+            title="Toggle theme"
+            aria-label="Toggle theme"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={onLogout}
+            className="rounded-lg p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
+            title="Sign out"
+            aria-label="Sign out"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
+        </div>
       </aside>
     );
   }
@@ -162,13 +174,13 @@ export function Sidebar({
         />
       )}
 
-      <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-slate-200/80 bg-slate-50/90 transition-transform duration-200 dark:border-slate-800 dark:bg-slate-900/95 lg:static lg:translate-x-0 ${
+        <aside
+        className={`fixed inset-y-0 left-0 z-40 flex h-dvh max-h-dvh w-72 shrink-0 flex-col overflow-hidden border-r border-slate-200/80 bg-slate-50/90 transition-transform duration-200 dark:border-slate-800 dark:bg-slate-900/95 lg:static lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Brand Header */}
-        <div className="flex items-center justify-between px-4 py-4">
+        <div className="flex shrink-0 items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
             <NexoraLogo size="md" />
             <div>
@@ -202,7 +214,7 @@ export function Sidebar({
         </div>
 
         {/* New Chat Button */}
-        <div className="px-3 pb-3">
+        <div className="shrink-0 px-3 pb-2">
           <button
             type="button"
             onClick={() => {
@@ -222,7 +234,7 @@ export function Sidebar({
         </div>
 
         {/* Navigation */}
-        <nav className="space-y-0.5 px-2.5" aria-label="Workspace navigation">
+        <nav className="shrink-0 space-y-0.5 px-2.5" aria-label="Workspace navigation">
           {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
             const active = activeSection === id;
             return (
@@ -233,7 +245,7 @@ export function Sidebar({
                   onSelectSection(id);
                   onCloseMobile();
                 }}
-                className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition ${
+                className={`relative flex w-full items-center gap-2.5 rounded-xl px-3 py-1.5 text-left text-[15px] transition ${
                   active
                     ? "font-medium text-indigo-700 dark:text-indigo-300"
                     : "text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-200"
@@ -254,7 +266,7 @@ export function Sidebar({
         </nav>
 
         {/* Searchable Chat History */}
-        <div className="mt-5 flex flex-1 flex-col overflow-hidden px-2.5">
+        <div className="mt-3 flex min-h-0 flex-1 flex-col overflow-hidden px-2.5">
           <div className="px-1 pb-2">
             <div className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-slate-400" />
@@ -356,39 +368,40 @@ export function Sidebar({
         </div>
 
         {/* User Footer */}
-        <div className="border-t border-slate-200/80 p-3 dark:border-slate-800">
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-2.5 py-2 ring-1 ring-slate-200/70 dark:bg-slate-800/70 dark:ring-slate-700/60">
-            <div className="flex min-w-0 items-center gap-2">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[16px] font-semibold text-white">
-                {user.full_name.charAt(0).toUpperCase()}
+        <div className="shrink-0 border-t border-slate-200/80 bg-slate-50/95 p-3 dark:border-slate-800 dark:bg-slate-900/95">
+          <div className="space-y-2 rounded-xl bg-white px-3 py-2.5 ring-1 ring-slate-200/80 dark:bg-slate-800/80 dark:ring-slate-700/60">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[15px] font-semibold text-white">
+                  {(user.full_name || user.email || "U").charAt(0).toUpperCase()}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[15px] font-semibold leading-tight text-slate-900 dark:text-slate-100">
+                    {user.full_name || "User"}
+                  </p>
+                  <p className="truncate text-[13px] leading-tight text-slate-500 dark:text-slate-400">
+                    {user.email}
+                  </p>
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className="truncate text-[16px] font-medium text-slate-900 dark:text-slate-100">
-                  {user.full_name}
-                </p>
-                <p className="truncate text-[16px] text-slate-500">{user.email}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-0.5">
               <button
                 type="button"
                 onClick={onToggleTheme}
-                className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 dark:hover:bg-slate-700"
+                className="shrink-0 rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700"
                 title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
                 aria-label="Toggle theme"
               >
-                {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-              </button>
-              <button
-                type="button"
-                onClick={onLogout}
-                className="rounded-lg p-1.5 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40"
-                title="Sign out"
-                aria-label="Sign out"
-              >
-                <LogOut className="h-3.5 w-3.5" />
+                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
             </div>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-rose-200 bg-rose-50/80 px-3 py-1.5 text-[14px] font-semibold text-rose-700 transition hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300 dark:hover:bg-rose-950/70"
+            >
+              <LogOut className="h-4 w-4 shrink-0" />
+              <span>Sign out</span>
+            </button>
           </div>
         </div>
       </aside>

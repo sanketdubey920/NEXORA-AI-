@@ -698,9 +698,19 @@ function NexoraApp() {
               {activeSection === "chat" ? "NEXORA AI" : activeSection.replace(/_/g, " ")}
             </span>
           </div>
-          <span className="hidden text-xs text-slate-400 sm:inline">
-            Your Career. Your Partner. Your Next Move.
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-sm font-medium text-slate-600 md:inline dark:text-slate-300">
+              {user.full_name || user.email}
+            </span>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-sm font-medium text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-rose-900 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
+              title="Sign out"
+            >
+              Sign out
+            </button>
+          </div>
         </header>
 
         {activeSection === "chat" ? (
